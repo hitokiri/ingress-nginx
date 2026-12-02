@@ -217,6 +217,10 @@ Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
 - La imagen publicada `v1.15.2` todavía tiene `libxml2` 2.13.9-r1. No hace falta cambiar código: el
   Dockerfile de la imagen nginx instala `libxml2` sin fijar versión y corre `apk upgrade`, así que al
   reconstruir las imágenes entra la r2.
+- **Reconstruida como `v1.15.3`** (commit `d58946504`): `nginx:v2.2.9-cikume` con `--no-cache` y luego el
+  controlador. Verificación: `--version` → `Release: v1.15.3`, nginx 1.27.1, `nginx -t` OK, `libxml2` 2.13.9-r2.
+  Docker Scout: **1 crítica, 1 alta, 4 medias, 1 baja** (antes: 1 / 2 / 9 / 5), 0 con fix.
+  Solo existe en local; todavía no se subió a Docker Hub. Reportes: [security/scans/](security/scans/README.es.md).
 
 ### Comparación con la imagen de SUSE (`v1.15.2-prime7`)
 
@@ -277,8 +281,8 @@ Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
 - ~~Probar en un cluster local~~: hecho el 2026-11-25 en k3d. ~~Escanear la imagen~~: hecho con Docker Scout.
   Falta correr los e2e con kind antes de producción.
 - ~~Publicar la imagen~~: el controlador está en Docker Hub (`hikohitokiri/ingress-nginx-controller:v1.15.2`).
-- Reconstruir y volver a publicar la imagen para incluir `libxml2` 2.13.9-r2 (corregido en Alpine 3.23
-  según la revisión del 2026-12-01) y volver a escanear.
+- ~~Reconstruir con `libxml2` 2.13.9-r2 y volver a escanear~~: hecho (`v1.15.3`). Falta subir `v1.15.3` a
+  Docker Hub y actualizar el digest en el README y en la descripción de Docker Hub.
 - Revisar `grpc` y `protobuf` cuando Alpine 3.23 o 3.24 publique fixes, y en los clusters
   confirmar que OpenTelemetry y ModSecurity no estén activados.
 - Prueba directa de CVE-2026-123007: correr el PoC público en un laboratorio aislado contra la imagen

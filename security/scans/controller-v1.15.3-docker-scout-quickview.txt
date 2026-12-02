@@ -1,0 +1,30 @@
+    ...Storing image for indexing
+    ✓ Image stored for indexing
+    ...Indexing
+    ✓ Indexed 227 packages
+    ✓ Provenance obtained from attestation
+    ...Evaluating policies
+    ✓ Policy evaluation completed
+
+ Target     │  local://hikohitokiri/ingress-nginx-controller:v1.15.3  │    1C     1H     4M     1L  
+   digest   │  d29f2c90e681                                           │                             
+ Base image │  local/ingress-nginx/nginx:v2.2.9-cikume                │                             
+
+Policy status  FAILED  (5/7 policies met)
+Health score  B  (78%)
+
+ Status │                   Policy                    │           Results           
+────────┼─────────────────────────────────────────────┼─────────────────────────────
+ ✓      │ Default non-root user                       │                             
+ !      │ Copyleft licensed packages found            │    33 packages              
+ ✓      │ No fixable critical or high vulnerabilities │    0C     0H     0M     0L  
+ ✓      │ No high-profile vulnerabilities             │    0C     0H     0M     0L  
+ ✓      │ No outdated base images                     │                             
+ ✓      │ No unapproved base images                   │    0 deviations             
+ !      │ Required supply chain attestations missing  │    1 deviation              
+
+What's next:
+    View policy violations → docker scout policy local://hikohitokiri/ingress-nginx-controller:v1.15.3
+    View vulnerabilities → docker scout cves local://hikohitokiri/ingress-nginx-controller:v1.15.3
+    Compare with the latest in the registry → docker scout compare --to-latest local://hikohitokiri/ingress-nginx-controller:v1.15.3
+

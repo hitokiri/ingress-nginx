@@ -5,8 +5,9 @@ This fork keeps ingress-nginx **v1.15.1** (the last official release) alive with
 - **NGINX 1.27.1** with the NGINX2Root fixes (CVE-2026-123007, 123633 and the rest of the nginx 1.30.7 batch)
   and the nginx CVEs published earlier in 2026, aligned with the SUSE/Rancher fork.
 - **Go 1.26.11**, **OpenTelemetry Go 1.47.0** and **`golang.org/x/net` 0.62.0**.
-- No critical or high CVEs **with a fix available**, according to Docker Scout (2026-11-25 scan). Since
-  then Alpine has fixed `libxml2` (CVE-2026-86140); a rebuild is pending.
+- No critical or high CVEs **with a fix available**, according to Docker Scout.
+- **`v1.15.3`** (2026-12-01, built locally, not yet on Docker Hub): rebuild with `libxml2` 2.13.9-r2
+  (CVE-2026-86140). Scout: 1 critical, 1 high, 4 medium, 1 low, all without a fix and none loaded by default.
 
 | | |
 |---|---|

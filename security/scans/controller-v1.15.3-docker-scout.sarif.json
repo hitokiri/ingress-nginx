@@ -1,0 +1,650 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Docker Scout",
+          "informationUri": "https://docker.com/products/docker-scout",
+          "name": "docker scout",
+          "rules": [
+            {
+              "id": "CVE-2025-8732",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2025-8732"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2025-8732?s=alpine&n=libxml2&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D2.13.9-r2",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                             |\n|Package         pkg:apk/alpine/libxml2@2.13.9-r2?arch=x86_64&os_name=alpine&os_version=3.23  |\n|Affected range  <=2.13.9-r2                                                                  |\n|Fixed version   not fixed                                                                    |\n"
+              },
+              "properties": {
+                "affected_version": "<=2.13.9-r2",
+                "cvssV3_severity": "LOW",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/libxml2@2.13.9-r2?arch=x86_64&os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "1.9",
+                "tags": [
+                  "LOW"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-56288",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-56288"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-56288?s=alpine&n=patch&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D2.8-r0",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                        |\n|Package         pkg:apk/alpine/patch@2.8-r0?arch=x86_64&os_name=alpine&os_version=3.23  |\n|Affected range  <=2.8-r0                                                                |\n|Fixed version   not fixed                                                               |\n"
+              },
+              "properties": {
+                "affected_version": "<=2.8-r0",
+                "cvssV3_severity": "MEDIUM",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/patch@2.8-r0?arch=x86_64&os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "4.6",
+                "tags": [
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-56289",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-56289"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-56289?s=alpine&n=patch&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D2.8-r0",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                        |\n|Package         pkg:apk/alpine/patch@2.8-r0?arch=x86_64&os_name=alpine&os_version=3.23  |\n|Affected range  <=2.8-r0                                                                |\n|Fixed version   not fixed                                                               |\n"
+              },
+              "properties": {
+                "affected_version": "<=2.8-r0",
+                "cvssV3_severity": "MEDIUM",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/patch@2.8-r0?arch=x86_64&os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "4.6",
+                "tags": [
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-58055",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-58055"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-58055?s=alpine&n=nghttp2&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D1.69.0-r0",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                 |\n|Package         pkg:apk/alpine/nghttp2@1.69.0-r0?os_name=alpine&os_version=3.23  |\n|Affected range  <=1.69.0-r0                                                      |\n|Fixed version   not fixed                                                        |\n"
+              },
+              "properties": {
+                "affected_version": "<=1.69.0-r0",
+                "cvssV3_severity": "MEDIUM",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/nghttp2@1.69.0-r0?os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "6.3",
+                "tags": [
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2025-60876",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2025-60876"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2025-60876?s=alpine&n=busybox&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D1.37.0-r31",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                              |\n|Package         pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&os_name=alpine&os_version=3.23  |\n|Affected range  <=1.37.0-r31                                                                  |\n|Fixed version   not fixed                                                                     |\n"
+              },
+              "properties": {
+                "affected_version": "<=1.37.0-r31",
+                "cvssV3_severity": "MEDIUM",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "6.5",
+                "tags": [
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-0994",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-0994"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-0994?s=alpine&n=protobuf&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D31.1-r1",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                            |\n|Package         pkg:apk/alpine/protobuf@31.1-r1?arch=x86_64&os_name=alpine&os_version=3.23  |\n|Affected range  <=31.1-r1                                                                   |\n|Fixed version   not fixed                                                                   |\n"
+              },
+              "properties": {
+                "affected_version": "<=31.1-r1",
+                "cvssV3_severity": "HIGH",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/protobuf@31.1-r1?arch=x86_64&os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "8.2",
+                "tags": [
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-33186",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-33186"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-33186?s=alpine&n=grpc&ns=alpine&t=apk&osn=alpine&osv=3.23&vr=%3C%3D1.76.0-r2",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                          |\n|Package         pkg:apk/alpine/grpc@1.76.0-r2?arch=x86_64&os_name=alpine&os_version=3.23  |\n|Affected range  <=1.76.0-r2                                                               |\n|Fixed version   not fixed                                                                 |\n"
+              },
+              "properties": {
+                "affected_version": "<=1.76.0-r2",
+                "cvssV3_severity": "CRITICAL",
+                "fixed_version": "not fixed",
+                "purls": [
+                  "pkg:apk/alpine/grpc@1.76.0-r2?arch=x86_64&os_name=alpine&os_version=3.23"
+                ],
+                "security-severity": "9.1",
+                "tags": [
+                  "CRITICAL"
+                ]
+              }
+            }
+          ],
+          "version": "1.30.0"
+        }
+      },
+      "results": [
+        {
+          "properties": {
+            "original_source_id": "CVE-2025-8732",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2025-8732",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Vulnerability    :CVE-2025-8732                                                                \nSeverity         :LOW                                                                          \nPackage          :pkg:apk/alpine/libxml2@2.13.9-r2?arch=x86_64&os_name=alpine&os_version=3.23  \nAffected range   :<=2.13.9-r2                                                                  \nFixed version    :not fixed                                                                    \nEPSS Score       :0.002880                                                                     \nEPSS Percentile  :0.139430                                                                     \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libxml2.so.2.13.9"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2026-56288",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2026-56288",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-56288                                                          \nSeverity         :MEDIUM                                                                  \nPackage          :pkg:apk/alpine/patch@2.8-r0?arch=x86_64&os_name=alpine&os_version=3.23  \nAffected range   :<=2.8-r0                                                                \nFixed version    :not fixed                                                               \nEPSS Score       :0.001680                                                                \nEPSS Percentile  :0.034330                                                                \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/patch"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2026-56289",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2026-56289",
+          "ruleIndex": 2,
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-56289                                                          \nSeverity         :MEDIUM                                                                  \nPackage          :pkg:apk/alpine/patch@2.8-r0?arch=x86_64&os_name=alpine&os_version=3.23  \nAffected range   :<=2.8-r0                                                                \nFixed version    :not fixed                                                               \nEPSS Score       :0.001680                                                                \nEPSS Percentile  :0.034330                                                                \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/patch"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2026-58055",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2026-58055",
+          "ruleIndex": 3,
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-58055                                                   \nSeverity         :MEDIUM                                                           \nPackage          :pkg:apk/alpine/nghttp2@1.69.0-r0?os_name=alpine&os_version=3.23  \nAffected range   :<=1.69.0-r0                                                      \nFixed version    :not fixed                                                        \nEPSS Score       :0.003190                                                         \nEPSS Percentile  :0.172570                                                         \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libnghttp2.so.14.29.4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2025-60876",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2025-60876",
+          "ruleIndex": 4,
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Vulnerability    :CVE-2025-60876                                                                \nSeverity         :MEDIUM                                                                        \nPackage          :pkg:apk/alpine/busybox@1.37.0-r31?arch=x86_64&os_name=alpine&os_version=3.23  \nAffected range   :<=1.37.0-r31                                                                  \nFixed version    :not fixed                                                                     \nEPSS Score       :0.004890                                                                      \nEPSS Percentile  :0.349360                                                                      \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/bin/busybox"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/busybox-paths.d/busybox"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/logrotate.d/acpid"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/network/if-up.d/dad"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/securetty"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/udhcpc/udhcpc.conf"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/ssl_client"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/share/udhcpc/default.script"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2026-0994",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2026-0994",
+          "ruleIndex": 5,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-0994                                                               \nSeverity         :HIGH                                                                        \nPackage          :pkg:apk/alpine/protobuf@31.1-r1?arch=x86_64&os_name=alpine&os_version=3.23  \nAffected range   :<=31.1-r1                                                                   \nFixed version    :not fixed                                                                   \nEPSS Score       :0.007630                                                                    \nEPSS Percentile  :0.517230                                                                    \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/protoc-31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/protoc-gen-upb-31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/protoc-gen-upbdefs-31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libprotobuf-lite.so.31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libprotobuf.so.31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libprotoc.so.31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libutf8_range.so.31.1.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libutf8_validity.so.31.1.0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2026-33186",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2026-33186",
+          "ruleIndex": 6,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-33186                                                            \nSeverity         :CRITICAL                                                                  \nPackage          :pkg:apk/alpine/grpc@1.76.0-r2?arch=x86_64&os_name=alpine&os_version=3.23  \nAffected range   :<=1.76.0-r2                                                               \nFixed version    :not fixed                                                                 \nEPSS Score       :0.019020                                                                  \nEPSS Percentile  :0.803110                                                                  \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/certs/ca-certificates.crt"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libaddress_sorting.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgpr.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc++.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc++_alts.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc++_error_details.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc++_reflection.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc++_unsecure.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc_plugin_support.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpc_unsecure.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libgrpcpp_channelz.so.1.76.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_base_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_hash_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_json_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_lex_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_mem_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_message_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_mini_descriptor_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_mini_table_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_reflection_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_textformat_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libupb_wire_lib.so.51.0.0"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/libutf8_range_lib.so.51.0.0"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
