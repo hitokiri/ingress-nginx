@@ -354,7 +354,7 @@ metadata:
 | controller.image.image | string | `"hikohitokiri/ingress-nginx-controller"` |  |
 | controller.image.pullPolicy | string | `"IfNotPresent"` |  |
 | controller.image.readOnlyRootFilesystem | bool | `false` |  |
-| controller.image.registry | string | `"docker.io"` | Security-patched fork image. No chroot variant is published, so chroot must stay false. |
+| controller.image.registry | string | `"docker.io"` | Security-patched fork image. No chroot variant is published, so chroot must stay false. registry is set here, so global.image.registry no longer applies to the controller (set this one for mirrors). |
 | controller.image.runAsGroup | int | `82` | This value must not be changed using the official image. uid=101(www-data) gid=82(www-data) groups=82(www-data) |
 | controller.image.runAsNonRoot | bool | `true` |  |
 | controller.image.runAsUser | int | `101` | This value must not be changed using the official image. uid=101(www-data) gid=82(www-data) groups=82(www-data) |

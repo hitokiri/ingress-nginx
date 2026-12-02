@@ -26,6 +26,7 @@ controller:
     ## Keep false as default for now!
     chroot: false
     # Security-patched fork image. No chroot variant is published, so chroot must stay false.
+    # registry is set here, so global.image.registry no longer applies to the controller (set this one for mirrors).
     registry: docker.io
     image: hikohitokiri/ingress-nginx-controller
     ## for backwards compatibility consider setting the full image url via the repository value below
