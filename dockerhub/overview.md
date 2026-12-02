@@ -13,6 +13,7 @@
 
 | Tag | Based on | Digest |
 |---|---|---|
+| `v1.15.3` | `v1.15.2` rebuilt with Alpine fixes (`libxml2` 2.13.9-r2) | `sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a` |
 | `v1.15.2` | ingress-nginx v1.15.1 + security patches | `sha256:94aae840697d408f0932cb30e9dd9a1ed4cd6b554b0e42d2bfd7ca96eebe3936` |
 
 Platform: `linux/amd64` only. There is no `latest` tag: always pin a version, ideally by digest.
@@ -40,15 +41,15 @@ helm upgrade --install ingress-nginx ingress-nginx \
   --namespace ingress-nginx --create-namespace \
   --set controller.image.registry=docker.io \
   --set controller.image.image=hikohitokiri/ingress-nginx-controller \
-  --set controller.image.tag=v1.15.2 \
-  --set controller.image.digest=sha256:94aae840697d408f0932cb30e9dd9a1ed4cd6b554b0e42d2bfd7ca96eebe3936
+  --set controller.image.tag=v1.15.3 \
+  --set controller.image.digest=sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a
 ```
 
 Or point an existing Deployment at the new image:
 
 ```bash
 kubectl -n ingress-nginx set image deployment/ingress-nginx-controller \
-  controller=docker.io/hikohitokiri/ingress-nginx-controller:v1.15.2@sha256:94aae840697d408f0932cb30e9dd9a1ed4cd6b554b0e42d2bfd7ca96eebe3936
+  controller=docker.io/hikohitokiri/ingress-nginx-controller:v1.15.3@sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a
 ```
 
 Configuration (ConfigMap, annotations, flags) is unchanged from v1.15.1. See the
@@ -56,16 +57,15 @@ Configuration (ConfigMap, annotations, flags) is unchanged from v1.15.1. See the
 
 ## Security status
 
-Docker Scout result for `v1.15.2`: **no critical or high CVEs with a fix available.**
+Docker Scout result for `v1.15.3`: 1 critical, 1 high, 4 medium, 1 low. **No CVEs with a fix available.**
 
 The remaining findings are Alpine packages with no fixed version published yet, and none of them is
-loaded with the default configuration:
+loaded with the default configuration (the rest are medium/low in `patch`, `nghttp2`, `busybox` and `libxml2`):
 
 | Package | CVE | When it is used |
 |---|---|---|
 | `grpc` | CVE-2026-33186 (critical) | Likely a false positive: it is a gRPC-Go server bug. The C++ library is only loaded with `enable-opentelemetry` |
 | `protobuf` | CVE-2026-0994 (high) | Only with `enable-opentelemetry` |
-| `libxml2` | CVE-2026-86140 (high) + medium/low | Only with `enable-modsecurity`. Alpine 3.23 now has the fix (2.13.9-r2, checked 2026-12-01); it will ship in the next tag |
 
 Full reports (Markdown, SARIF) and a comparison with the SUSE image:
 [security/scans](https://github.com/hitokiri/ingress-nginx/tree/main/security/scans).

@@ -1,4 +1,4 @@
-# Security-patched fork (v1.15.2)
+# Security-patched fork (v1.15.3)
 
 This fork keeps ingress-nginx **v1.15.1** (the last official release) alive with its own security patches:
 
@@ -6,13 +6,13 @@ This fork keeps ingress-nginx **v1.15.1** (the last official release) alive with
   and the nginx CVEs published earlier in 2026, aligned with the SUSE/Rancher fork.
 - **Go 1.26.11**, **OpenTelemetry Go 1.47.0** and **`golang.org/x/net` 0.62.0**.
 - No critical or high CVEs **with a fix available**, according to Docker Scout.
-- **`v1.15.3`** (2026-12-01, built locally, not yet on Docker Hub): rebuild with `libxml2` 2.13.9-r2
+- **`v1.15.3`** (2026-12-01): rebuild of `v1.15.2` with `libxml2` 2.13.9-r2
   (CVE-2026-86140). Scout: 1 critical, 1 high, 4 medium, 1 low, all without a fix and none loaded by default.
 
 | | |
 |---|---|
-| Image | `docker.io/hikohitokiri/ingress-nginx-controller:v1.15.2` |
-| Digest | `sha256:94aae840697d408f0932cb30e9dd9a1ed4cd6b554b0e42d2bfd7ca96eebe3936` |
+| Image | `docker.io/hikohitokiri/ingress-nginx-controller:v1.15.3` |
+| Digest | `sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a` |
 | Patch details and tests | [SECURITY-PATCH-NGINX2ROOT.md](SECURITY-PATCH-NGINX2ROOT.md) · 🇪🇸 [PARCHE-SEGURIDAD-NGINX2ROOT.md](PARCHE-SEGURIDAD-NGINX2ROOT.md) |
 | Vulnerability scans (incl. comparison with SUSE) | [security/scans/](security/scans/README.md) · 🇪🇸 [README.es.md](security/scans/README.es.md) |
 
@@ -22,8 +22,8 @@ To use it with the chart:
 helm install ingress-nginx charts/ingress-nginx -n ingress-nginx --create-namespace \
   --set controller.image.registry=docker.io \
   --set controller.image.image=hikohitokiri/ingress-nginx-controller \
-  --set controller.image.tag=v1.15.2 \
-  --set controller.image.digest=sha256:94aae840697d408f0932cb30e9dd9a1ed4cd6b554b0e42d2bfd7ca96eebe3936
+  --set controller.image.tag=v1.15.3 \
+  --set controller.image.digest=sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a
 ```
 
 ---

@@ -220,7 +220,7 @@ Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
 - **Reconstruida como `v1.15.3`** (commit `d58946504`): `nginx:v2.2.9-cikume` con `--no-cache` y luego el
   controlador. Verificación: `--version` → `Release: v1.15.3`, nginx 1.27.1, `nginx -t` OK, `libxml2` 2.13.9-r2.
   Docker Scout: **1 crítica, 1 alta, 4 medias, 1 baja** (antes: 1 / 2 / 9 / 5), 0 con fix.
-  Solo existe en local; todavía no se subió a Docker Hub. Reportes: [security/scans/](security/scans/README.es.md).
+  Subida a Docker Hub, digest `sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a`. Reportes: [security/scans/](security/scans/README.es.md).
 
 ### Comparación con la imagen de SUSE (`v1.15.2-prime7`)
 
@@ -238,6 +238,8 @@ Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
 - **`hikohitokiri/ingress-nginx-controller:v1.15.2`** en Docker Hub (repo público), con digest
   `sha256:94aae840697d408f0932cb30e9dd9a1ed4cd6b554b0e42d2bfd7ca96eebe3936`.
 - Construida desde `main` en `c3c540f0b` con `TAG=v1.15.2`; `--version` muestra `Release: v1.15.2`.
+- **`hikohitokiri/ingress-nginx-controller:v1.15.3`** (2026-12-01), digest
+  `sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a`. Construida desde `d58946504`; reemplaza a `v1.15.2` como tag recomendado.
 - La imagen base `nginx:v2.2.9-cikume` sigue solo en local; solo hace falta para volver a construir.
 - Reportes de Docker Scout de esta imagen (Markdown, SARIF y quickview): [security/scans/](security/scans/README.es.md).
 
@@ -281,8 +283,7 @@ Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
 - ~~Probar en un cluster local~~: hecho el 2026-11-25 en k3d. ~~Escanear la imagen~~: hecho con Docker Scout.
   Falta correr los e2e con kind antes de producción.
 - ~~Publicar la imagen~~: el controlador está en Docker Hub (`hikohitokiri/ingress-nginx-controller:v1.15.2`).
-- ~~Reconstruir con `libxml2` 2.13.9-r2 y volver a escanear~~: hecho (`v1.15.3`). Falta subir `v1.15.3` a
-  Docker Hub y actualizar el digest en el README y en la descripción de Docker Hub.
+- ~~Reconstruir con `libxml2` 2.13.9-r2, volver a escanear y publicar~~: hecho (`v1.15.3` en Docker Hub, 2026-12-01).
 - Revisar `grpc` y `protobuf` cuando Alpine 3.23 o 3.24 publique fixes, y en los clusters
   confirmar que OpenTelemetry y ModSecurity no estén activados.
 - Prueba directa de CVE-2026-123007: correr el PoC público en un laboratorio aislado contra la imagen

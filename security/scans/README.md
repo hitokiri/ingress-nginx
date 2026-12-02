@@ -8,7 +8,8 @@ Full context (patches, dependency bumps and tests) is in
 
 ## `hikohitokiri/ingress-nginx-controller:v1.15.3` (2026-12-01)
 
-- Rebuild of `v1.15.2` to pick up Alpine fixes. Built locally, **not yet on Docker Hub** (image ID `d29f2c90e681`).
+- Rebuild of `v1.15.2` to pick up Alpine fixes. Published on Docker Hub.
+- Digest: `sha256:d29f2c90e681dbdf522ca490778cb8a03aa26324aada49d7f56a316ed08dab3a`
 - Commit: `d58946504` · Alpine 3.23.8 · NGINX 1.27.1 with patches 00–52 · Go 1.26.11
 
 | Critical | High | Medium | Low | Fix available |
