@@ -267,6 +267,24 @@ Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
   desde la 1.31.
 - **No cubierto:** la suite e2e, pruebas de carga reales, ni OpenTelemetry o ModSecurity activados.
 
+### Prueba del chart 4.15.3 en k3d (2026-12-01)
+
+- `helm upgrade` del mismo release con el chart del repo (`4.15.3`) y `--reset-values`, **sin pasar valores
+  de imagen**: los valores por defecto del chart bajaron `docker.io/hikohitokiri/ingress-nginx-controller:v1.15.3@sha256:d29f2c90…`.
+- El certificado TLS de prueba había vencido (2026-11-26); se regeneró con 30 días de validez.
+- Tests unitarios del chart (`helm unittest`): **160/160 OK**.
+
+| Prueba | Resultado |
+|---|---|
+| Release | `ingress-nginx-4.15.3`, app version 1.15.3, revisión 2 |
+| Pod del controlador | `Running`, 0 reinicios; `Release: v1.15.3`, nginx 1.27.1, `libxml2` 2.13.9-r2 |
+| HTTP/1.1 en el puerto 80 | 308, redirige a HTTPS |
+| HTTPS con HTTP/1.1 y HTTP/2 | 200 / 200 |
+| Versión de TLS | TLSv1.3 (`TLS_AES_256_GCM_SHA384`) |
+| POST de 200 KB por HTTP/2 + TLS 1.3 | 200 |
+| 50 peticiones HTTP/2 en paralelo | 50 × 200 |
+| Errores `crit`, `alert`, `emerg` o `signal` en logs | 0 |
+
 ## Documentación
 
 - **Oficial (congelada):** <https://kubernetes.github.io/ingress-nginx/>. Sigue en línea, pero el repo

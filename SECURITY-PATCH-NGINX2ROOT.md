@@ -266,6 +266,24 @@ Checked with `apk policy` on `alpine:3.23` / `alpine:3.24` and the
   from 1.31.
 - **Not covered:** the e2e suite, real load testing, or OpenTelemetry/ModSecurity enabled.
 
+### Chart 4.15.3 test on k3d (2026-12-01)
+
+- `helm upgrade` of the same release with the repo chart (`4.15.3`) and `--reset-values`, passing **no image
+  values**: the chart defaults pulled `docker.io/hikohitokiri/ingress-nginx-controller:v1.15.3@sha256:d29f2c90…`.
+- The test TLS certificate had expired (2026-11-26); it was regenerated with 30 days of validity.
+- Chart unit tests (`helm unittest`): **160/160 OK**.
+
+| Test | Result |
+|---|---|
+| Release | `ingress-nginx-4.15.3`, app version 1.15.3, revision 2 |
+| Controller pod | `Running`, 0 restarts; `Release: v1.15.3`, nginx 1.27.1, `libxml2` 2.13.9-r2 |
+| HTTP/1.1 on port 80 | 308, redirects to HTTPS |
+| HTTPS with HTTP/1.1 and HTTP/2 | 200 / 200 |
+| TLS version | TLSv1.3 (`TLS_AES_256_GCM_SHA384`) |
+| 200 KB POST over HTTP/2 + TLS 1.3 | 200 |
+| 50 parallel HTTP/2 requests | 50 × 200 |
+| `crit`, `alert`, `emerg` or `signal` errors in logs | 0 |
+
 ## Documentation
 
 - **Official (frozen):** <https://kubernetes.github.io/ingress-nginx/>. Still online, but the
