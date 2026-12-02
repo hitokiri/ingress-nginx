@@ -203,6 +203,20 @@ data:
   which here only acts as the OpenTelemetry client. The controller already uses
   `google.golang.org/grpc v1.79.3`.
 
+### Alpine re-check (2026-12-01)
+
+Checked with `apk policy` on `alpine:3.23` / `alpine:3.24` and the
+[Alpine secdb](https://secdb.alpinelinux.org/):
+
+| Package | CVE | Image `v1.15.2` | Alpine 3.23 now | Status |
+|---|---|---|---|---|
+| `libxml2` | CVE-2026-86140 (high) | 2.13.9-r1 | **2.13.9-r2** | **Fixed** (secdb: 3.23 r2, 3.24 r4) |
+| `grpc` | CVE-2026-33186 (critical) | 1.76.0-r2 | 1.76.0-r2 | No fix in secdb for any branch (3.24 ships 1.78.1-r2) |
+| `protobuf` | CVE-2026-0994 (high) | 31.1-r1 | 31.1-r1 | No fix in any branch |
+
+- The published `v1.15.2` image still has `libxml2` 2.13.9-r1. No code change is needed: the nginx image
+  Dockerfile installs `libxml2` unpinned and runs `apk upgrade`, so rebuilding the images picks up r2.
+
 ### Comparison with the SUSE image (`v1.15.2-prime7`)
 
 - Image `registry.rancher.com/rancher/nginx-ingress-controller:v1.15.2-prime7`, based on SLES 16.0.
@@ -262,8 +276,13 @@ data:
 - ~~Test on a local cluster~~: done on 2026-11-25 on k3d. ~~Scan the image~~: done with Docker Scout.
   The e2e suite with kind still has to be run before production.
 - ~~Publish the image~~: the controller is on Docker Hub (`hikohitokiri/ingress-nginx-controller:v1.15.2`).
-- Re-check `grpc`, `protobuf` and `libxml2` when Alpine 3.23 or 3.24 publishes fixes, and confirm on the
+- Rebuild and republish the image to pick up `libxml2` 2.13.9-r2 (fixed in Alpine 3.23 since the
+  2026-12-01 re-check), then re-scan.
+- Re-check `grpc` and `protobuf` when Alpine 3.23 or 3.24 publishes fixes, and confirm on the
   clusters that OpenTelemetry and ModSecurity are not enabled.
+- Direct proof for CVE-2026-123007: run the public PoC in an isolated lab against the old image
+  (`nginx:v2.2.8`) and ours. So far the evidence is indirect (patches applied, code identical to SUSE's
+  patch set, functional tests).
 - Review CVE-2026-116472 (`mirror-target` annotation, low severity). Mitigation: use
   `annotations-risk-level` Medium/Low or block the annotation.
 - Long-term plan: migrate to a maintained controller (Gateway API, Traefik, F5 NGINX Ingress, etc.).

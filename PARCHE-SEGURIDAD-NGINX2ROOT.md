@@ -203,6 +203,21 @@ data:
   Alpine, que aquí solo actúa como cliente de OpenTelemetry. El controlador ya usa
   `google.golang.org/grpc v1.79.3`.
 
+### Revisión de Alpine (2026-12-01)
+
+Revisado con `apk policy` en `alpine:3.23` / `alpine:3.24` y la
+[secdb de Alpine](https://secdb.alpinelinux.org/):
+
+| Paquete | CVE | Imagen `v1.15.2` | Alpine 3.23 hoy | Estado |
+|---|---|---|---|---|
+| `libxml2` | CVE-2026-86140 (alta) | 2.13.9-r1 | **2.13.9-r2** | **Corregido** (secdb: 3.23 r2, 3.24 r4) |
+| `grpc` | CVE-2026-33186 (crítica) | 1.76.0-r2 | 1.76.0-r2 | Sin fix en la secdb en ninguna rama (3.24 trae 1.78.1-r2) |
+| `protobuf` | CVE-2026-0994 (alta) | 31.1-r1 | 31.1-r1 | Sin fix en ninguna rama |
+
+- La imagen publicada `v1.15.2` todavía tiene `libxml2` 2.13.9-r1. No hace falta cambiar código: el
+  Dockerfile de la imagen nginx instala `libxml2` sin fijar versión y corre `apk upgrade`, así que al
+  reconstruir las imágenes entra la r2.
+
 ### Comparación con la imagen de SUSE (`v1.15.2-prime7`)
 
 - Imagen `registry.rancher.com/rancher/nginx-ingress-controller:v1.15.2-prime7`, basada en SLES 16.0.
@@ -262,8 +277,13 @@ data:
 - ~~Probar en un cluster local~~: hecho el 2026-11-25 en k3d. ~~Escanear la imagen~~: hecho con Docker Scout.
   Falta correr los e2e con kind antes de producción.
 - ~~Publicar la imagen~~: el controlador está en Docker Hub (`hikohitokiri/ingress-nginx-controller:v1.15.2`).
-- Revisar `grpc`, `protobuf` y `libxml2` cuando Alpine 3.23 o 3.24 publique fixes, y en los clusters
+- Reconstruir y volver a publicar la imagen para incluir `libxml2` 2.13.9-r2 (corregido en Alpine 3.23
+  según la revisión del 2026-12-01) y volver a escanear.
+- Revisar `grpc` y `protobuf` cuando Alpine 3.23 o 3.24 publique fixes, y en los clusters
   confirmar que OpenTelemetry y ModSecurity no estén activados.
+- Prueba directa de CVE-2026-123007: correr el PoC público en un laboratorio aislado contra la imagen
+  vieja (`nginx:v2.2.8`) y la nuestra. Por ahora la evidencia es indirecta (parches aplicados, código
+  idéntico al de SUSE, pruebas funcionales).
 - Revisar la CVE-2026-116472 (anotación `mirror-target`, severidad baja). Mitigación: usar
   `annotations-risk-level` Medium/Low o bloquear la anotación.
 - Plan de fondo: migrar a un controlador mantenido (Gateway API, Traefik, F5 NGINX Ingress, etc.).

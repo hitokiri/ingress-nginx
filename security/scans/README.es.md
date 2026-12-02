@@ -15,7 +15,10 @@ El contexto completo (parches, bumps y pruebas) está en
 |:---:|:---:|:---:|:---:|:---:|
 | 1 | 2 | 9 | 5 | **0** |
 
-Todas las CVE restantes están en paquetes de Alpine **sin versión corregida publicada**:
+Todas las CVE restantes están en paquetes de Alpine **sin versión corregida publicada** (al 2026-11-25):
+
+> **Actualización 2026-12-01:** Alpine 3.23 ya publica `libxml2` 2.13.9-r2, que corrige la
+> CVE-2026-86140. Hay que reconstruir la imagen para incluirla. `grpc` y `protobuf` siguen sin fix.
 
 | Paquete | Versión | CVE | ¿Se usa por defecto? |
 |---|---|---|---|

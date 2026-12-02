@@ -15,7 +15,10 @@ Full context (patches, dependency bumps and tests) is in
 |:---:|:---:|:---:|:---:|:---:|
 | 1 | 2 | 9 | 5 | **0** |
 
-All remaining CVEs are in Alpine packages **with no fixed version published yet**:
+All remaining CVEs are in Alpine packages **with no fixed version published yet** (as of 2026-11-25):
+
+> **Update 2026-12-01:** Alpine 3.23 now ships `libxml2` 2.13.9-r2, which fixes CVE-2026-86140. The
+> image has to be rebuilt to pick it up. `grpc` and `protobuf` still have no fix.
 
 | Package | Version | CVE | Used by default? |
 |---|---|---|---|
